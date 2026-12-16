@@ -31,7 +31,7 @@ npm run test:local
 
 To run the suites against an already running isolated local Worker, use `npm run test:integration` and `npm run test:browser`. They refuse non-local URLs and print disposable test record IDs. The browser suite accepts `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` for an existing Chromium installation.
 
-Both package locks pin patched transitive toolchain dependencies through `overrides` (`undici` and `zod`). Keep these patches when updating Cloudflare tooling; `npm audit` checks both trees in CI.
+Both package locks pin patched transitive toolchain dependencies through `overrides` (`undici`, `ws`, and `zod`). Keep these patches when updating Cloudflare tooling; `npm audit` checks both trees in CI.
 
 For website changes, run `npm ci`, `npm run check`, and `npm run build` inside `website/`. Check both desktop and phone layouts. Use fictional data in examples and screenshots.
 

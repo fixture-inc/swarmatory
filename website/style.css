@@ -167,7 +167,13 @@
 .fixture-credit { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-size: 11px; white-space: nowrap; min-height: 28px; }
 .fixture-credit img { display: block; flex: none; }
 .fixture-credit-name { font-weight: 600; }
+.fixture-credit-tag { color: #7b8770; }
 .fixture-credit:hover .fixture-credit-name { text-decoration: underline; text-underline-offset: 3px; }
+.hero-maker { display: flex; flex-wrap: wrap; align-items: center; margin: -12px 0 10px; font-size: 13px; color: #64725f; }
+.hero-maker a { display: inline-flex; align-items: center; gap: 7px; margin-left: 4px; color: var(--ink); font-weight: 600; }
+.hero-maker img { display: block; flex: none; border-radius: 4px; }
+.hero-maker a span { text-decoration: underline; text-decoration-color: #b9c2ad; text-underline-offset: 3px; }
+.hero-maker a:hover span { text-decoration-color: currentColor; }
 @media (max-width: 1050px) { .site-footer .footer-about p { display: none; } }
 @media (max-width: 600px) { .footer-about { order: 3; width: 100%; justify-content: center; padding-top: 14px; border-top: 1px solid var(--line); } }
 

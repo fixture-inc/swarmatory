@@ -14,3 +14,6 @@ test-results/
 
 # Private instance settings and operations notes; never include in source exports.
 .deployment/
+
+# Amp orb portal manifests.
+.amp/portals/*

@@ -64,6 +64,7 @@ const sourceRoots = [
   "docs/",
   "website/",
   ".github/workflows/",
+  ".agents/",
 ];
 const files = [
   ...new Set(

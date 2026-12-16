@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Nothing to reconnect: local D1 is a file and dev servers start on demand.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+[ -f .dev.vars ] || cp -- .dev.vars.example .dev.vars

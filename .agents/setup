@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Prepares a fresh Amp orb: dependencies, Playwright's headless Chromium, and the local D1 database.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+step() {
+  local name="$1"
+  shift
+  echo "==> $name"
+  local start=$SECONDS
+  "$@"
+  echo "    $name took $((SECONDS - start))s"
+}
+
+echo "Node $(node --version), npm $(npm --version)"
+
+export WRANGLER_SEND_METRICS=false
+
+step "App dependencies" npm ci --ignore-scripts --no-audit --no-fund
+step "Website dependencies" npm ci --prefix website --ignore-scripts --no-audit --no-fund
+# test:browser launches headless Chromium, so the headless shell is enough.
+step "Playwright Chromium" npx --no-install playwright install --only-shell chromium
+# Copies .dev.vars from the example if missing, applies D1 migrations, and seeds demo data (idempotent).
+step "Local database" npm run setup:local
